@@ -1,0 +1,31 @@
+name: Privacy Security Tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.specify/extensions/privacy-security/**'
+      - '.specify/presets/security-governance/**'
+      - '.github/workflows/privacy-security-tests.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.specify/extensions/privacy-security/**'
+      - '.specify/presets/security-governance/**'
+      - '.github/workflows/privacy-security-tests.yml'
+permissions:
+  contents: read
+jobs:
+  hook-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate shell syntax
+        run: |
+          for script in .specify/extensions/privacy-security/hooks/*.sh .specify/extensions/privacy-security/tests/*.sh; do
+            bash -n "$script"
+          done
+      - name: Run synthetic security regression tests
+        run: bash .specify/extensions/privacy-security/tests/test_hooks.sh
