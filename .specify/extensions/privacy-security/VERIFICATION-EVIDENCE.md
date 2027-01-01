@@ -16,3 +16,6 @@ The following Gitleaks jobs and their Run Gitleaks steps reported success:
 [AI Social Media Studio run 53140504475](https://github.com/lwoityczka-ops/ai-social-media-studio/actions/runs/53140504475): gitleaks job in progress at retrieval; not a pass.
 
 Combined with earlier commit-based workflow observations: 21 successful checks (15 workflow conclusions and six job conclusions), one in progress, zero confirmed failures. Job conclusions do not substitute for final workflow conclusions. This is point-in-time evidence, not a certification or independent audit. Spec Kit runtime compatibility, recursive MCP discovery, dependency pinning, scan coverage and cost review remain open. No raw logs or credentials retained.
+
+## Follow-up verification
+The AI Social Media Studio run 53140504475 now reports a completed successful gitleaks job, including a successful Run Gitleaks step. All 22 targeted checks now have successful evidence (15 workflow conclusions and seven job conclusions); no confirmed failures. Final workflow-level conclusions for the seven job-verified runs and the remaining independent audit gates are still outstanding.
