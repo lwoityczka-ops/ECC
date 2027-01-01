@@ -2,7 +2,14 @@
   "mcpServers": {
     "chrome-devtools": {
       "command": "npx",
-      "args": ["-y", "chrome-devtools-mcp@1.15.0"]
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@1.15.0"
+      ]
     }
-  }
+  },
+  "deny": [
+    "*"
+  ],
+  "approvalRequired": true
 }
