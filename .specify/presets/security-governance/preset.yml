@@ -1,0 +1,17 @@
+schema_version: "1.0"
+preset:
+  id: "security-governance"
+  name: "Security Governance"
+  version: "1.0.0"
+  description: "Adds security gates to every Spec Kit phase: PII screening, secret scanning, MCP approval, telemetry awareness."
+  author: "lwoityczka-ops"
+  priority: 8
+  tags:
+    - security
+    - privacy
+  extensions:
+    - "privacy-security"
+  hooks:
+    after_specify: ".specify/extensions/privacy-security/hooks/after_specify.sh"
+    after_plan: ".specify/extensions/privacy-security/hooks/after_plan.sh"
+    before_implement: ".specify/extensions/privacy-security/hooks/before_implement.sh"
