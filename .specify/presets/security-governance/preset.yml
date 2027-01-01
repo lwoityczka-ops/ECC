@@ -2,16 +2,18 @@ schema_version: "1.0"
 preset:
   id: "security-governance"
   name: "Security Governance"
-  version: "1.0.0"
-  description: "Adds security gates to every Spec Kit phase: PII screening, secret scanning, MCP approval, telemetry awareness."
+  version: "1.0.1"
+  description: "Adds privacy and security review requirements to feature specifications."
   author: "lwoityczka-ops"
-  priority: 8
-  tags:
-    - security
-    - privacy
-  extensions:
-    - "privacy-security"
-  hooks:
-    after_specify: ".specify/extensions/privacy-security/hooks/after_specify.sh"
-    after_plan: ".specify/extensions/privacy-security/hooks/after_plan.sh"
-    before_implement: ".specify/extensions/privacy-security/hooks/before_implement.sh"
+requires:
+  speckit_version: ">=1.5.1,<2.0.0"
+provides:
+  templates:
+    - type: "template"
+      name: "spec-template"
+      file: "templates/spec-addendum.md"
+      description: "Privacy and security governance checklist"
+      strategy: "append"
+tags:
+  - security
+  - privacy
