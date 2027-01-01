@@ -231,3 +231,11 @@ This repository uses the security-governance preset. Before any implementation w
 3. before_implement — .mcp.json contains an explicit deny array
 
 If the agent integration does not fire the hooks automatically, run them manually.
+
+
+## MCP Server Approval Rule
+
+No MCP server may be added to .mcp.json mcpServers without:
+1. A PR description stating the server's data access scope
+2. Explicit removal of that server name or pattern from the deny array
+3. A passing before_implement hook run
