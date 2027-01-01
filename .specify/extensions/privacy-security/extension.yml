@@ -1,0 +1,15 @@
+schema_version: "1.0"
+extension:
+  id: "privacy-security"
+  name: "Privacy & Security Governance"
+  version: "1.0.0"
+  description: "Enforces PII detection, secret scanning, MCP approval gates, and telemetry blocking across Spec Kit phases."
+  author: "lwoityczka-ops"
+  license: "MIT"
+  homepage: "https://github.com/lwoityczka-ops/ECC"
+  requires:
+    speckit_version: ">=0.1.0"
+  commands:
+    - command: "speckit.privacy-security.audit"
+      description: "Run privacy and secret audit on current spec/plan"
+      prompt: "Run the privacy-security audit before proceeding?"
