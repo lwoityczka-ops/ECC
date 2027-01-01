@@ -19,3 +19,6 @@ Combined with earlier commit-based workflow observations: 21 successful checks (
 
 ## Follow-up verification
 The AI Social Media Studio run 53140504475 now reports a completed successful gitleaks job, including a successful Run Gitleaks step. All 22 targeted checks now have successful evidence (15 workflow conclusions and seven job conclusions); no confirmed failures. Final workflow-level conclusions for the seven job-verified runs and the remaining independent audit gates are still outstanding.
+
+## Workflow-level reconciliation
+Subsequent commit-based lookups confirmed completed/success workflow conclusions for ECC Privacy Security Tests, omnibridge-mcp, agency-agents, andrej-karpathy-skills, Context-Engineering and editor, matching the previously recorded run IDs. The consolidated evidence is now 21 successful workflow conclusions and one successful job conclusion (AI Social Media Studio run 53140504475). Its pull_request lookup remains empty; retain the direct job evidence without claiming a final workflow conclusion. No confirmed failures. Do not close the workflow-level verification gate until that remaining conclusion is available.
