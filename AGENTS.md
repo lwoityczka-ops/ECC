@@ -221,3 +221,13 @@ tests/           — Test suite
 - Code is readable and maintainable
 - Performance is acceptable
 - User requirements are met
+
+
+## Security Governance Preset (active)
+
+This repository uses the security-governance preset. Before any implementation work, these gates must pass:
+1. after_specify — no PII or secret patterns in the spec
+2. after_plan — external telemetry endpoints flagged for review
+3. before_implement — .mcp.json contains an explicit deny array
+
+If the agent integration does not fire the hooks automatically, run them manually.
