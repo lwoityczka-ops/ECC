@@ -1,0 +1,40 @@
+name: Standalone Scanner Pilot
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      IMAGE: ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+    steps:
+      - name: Test isolated synthetic histories
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          docker pull "$IMAGE"
+          git init -q "$tmp"
+          git -C "$tmp" config user.name Synthetic
+          git -C "$tmp" config user.email synthetic@example.invalid
+          printf 'clean fixture\n' > "$tmp/fixture.txt"
+          git -C "$tmp" add fixture.txt
+          git -C "$tmp" commit -qm clean
+          scan() {
+            docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges --read-only --tmpfs /tmp -v "$tmp:/repo:ro" "$IMAGE" git --redact=100 --exit-code 42 --log-opts=--all /repo > "$tmp.scan.log" 2>&1
+          }
+          trap 'rm -rf "$tmp" "$tmp.scan.log"' EXIT
+          scan
+          marker='SYNTHETIC_ONLY_123456789'
+          printf 'title = "Synthetic test"\n[[rules]]\nid = "synthetic"\ndescription = "Synthetic marker"\nregex = "SYNTHETIC_ONLY_[0-9]{9}"\n' > "$tmp/.gitleaks.toml"
+          printf '%s\n' "$marker" > "$tmp/fixture.txt"
+          git -C "$tmp" add fixture.txt
+          git -C "$tmp" commit -qm synthetic
+          status=0
+          scan || status=$?
+          test "$status" -eq 42
+          if grep -Fq "$marker" "$tmp.scan.log"; then exit 1; fi
+          echo "Synthetic detection and redaction passed."
