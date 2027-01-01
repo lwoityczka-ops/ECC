@@ -15,7 +15,8 @@ jobs:
         run: |
           set -euo pipefail
           tmp="$(mktemp -d)"
-          trap 'rm -rf "$tmp"' EXIT
+          log="$tmp.scan.log"
+          trap 'rm -rf "$tmp" "$log"' EXIT
           docker pull "$IMAGE"
           git init -q "$tmp"
           git -C "$tmp" config user.name Synthetic
@@ -23,18 +24,58 @@ jobs:
           printf 'clean fixture\n' > "$tmp/fixture.txt"
           git -C "$tmp" add fixture.txt
           git -C "$tmp" commit -qm clean
-          scan() {
-            docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges --read-only --tmpfs /tmp -v "$tmp:/repo:ro" "$IMAGE" git --redact=100 --exit-code 42 --log-opts=--all /repo > "$tmp.scan.log" 2>&1
+
+          # Use the owner of the mode-0700 fixture; do not grant capabilities
+          # or loosen permissions. The scanner has no network or writable mount.
+          container=(
+            --rm --network none --cap-drop ALL
+            --security-opt no-new-privileges --read-only
+            --user "$(id -u):$(id -g)" --env HOME=/tmp
+            --tmpfs /tmp:rw,nosuid,nodev,noexec,mode=1777
+            -v "$tmp:/repo:ro"
+          )
+          fail_stage() {
+            echo "::error::Synthetic pilot stage $1 exited $2 (raw output suppressed)"
+            if grep -Eqi 'permission denied|dubious ownership|unsafe repository' "$log"; then
+              echo "::notice::Diagnostic category: filesystem or Git ownership"
+            elif grep -Eqi 'unknown flag|unknown command|invalid argument' "$log"; then
+              echo "::notice::Diagnostic category: scanner arguments"
+            elif grep -Eqi 'configuration|config file' "$log"; then
+              echo "::notice::Diagnostic category: scanner configuration"
+            fi
+            exit 1
           }
-          trap 'rm -rf "$tmp" "$tmp.scan.log"' EXIT
-          scan
+          status=0
+          docker run "${container[@]}" --entrypoint git "$IMAGE" -C /repo rev-parse --is-inside-work-tree > "$log" 2>&1 || status=$?
+          if [ "$status" -ne 0 ]; then fail_stage access "$status"; fi
+          if ! grep -Fxq true "$log"; then fail_stage access 1; fi
+          echo "Read-only fixture access passed."
+
+          scan() {
+            docker run "${container[@]}" "$IMAGE" git --redact=100 --no-color --verbose --exit-code 42 --log-opts=--all "$@" /repo > "$log" 2>&1
+          }
+          status=0
+          scan || status=$?
+          if [ "$status" -ne 0 ]; then fail_stage clean "$status"; fi
+          echo "Clean synthetic history passed."
+
           marker='SYNTHETIC_ONLY_123456789'
-          printf 'title = "Synthetic test"\n[[rules]]\nid = "synthetic"\ndescription = "Synthetic marker"\nregex = "SYNTHETIC_ONLY_[0-9]{9}"\n' > "$tmp/.gitleaks.toml"
+          printf 'title = "Synthetic test"\n[extend]\nuseDefault = true\n[[rules]]\nid = "synthetic"\ndescription = "Synthetic marker"\nregex = "SYNTHETIC_ONLY_[0-9]{9}"\n' > "$tmp/.gitleaks.toml"
           printf '%s\n' "$marker" > "$tmp/fixture.txt"
           git -C "$tmp" add fixture.txt
           git -C "$tmp" commit -qm synthetic
+          printf 'clean fixture\n' > "$tmp/fixture.txt"
+          git -C "$tmp" add fixture.txt
+          git -C "$tmp" commit -qm removed
           status=0
-          scan || status=$?
-          test "$status" -eq 42
-          if grep -Fq "$marker" "$tmp.scan.log"; then exit 1; fi
-          echo "Synthetic detection and redaction passed."
+          scan --config=/repo/.gitleaks.toml || status=$?
+          if [ "$status" -ne 42 ]; then fail_stage history-detection "$status"; fi
+          if grep -Fq "$marker" "$log"; then
+            echo "::error::Synthetic redaction failed (raw output suppressed)"
+            exit 1
+          fi
+          if ! grep -Eqi 'RuleID:[[:space:]]*synthetic([[:space:]]|$)' "$log"; then
+            echo "::error::Expected synthetic rule evidence missing (raw output suppressed)"
+            exit 1
+          fi
+          echo "Synthetic historical detection and redaction passed. Coverage parity remains unverified."
