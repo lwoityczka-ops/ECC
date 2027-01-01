@@ -1,0 +1,21 @@
+name: Archicad DevKit Watch (dormant stub)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-check:
+    # Deliberately disabled. Owner approval and R0 verification are required
+    # before enabling any hosted runner or adding a release-fetching step.
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # existing ECC pin
+        with:
+          persist-credentials: false
+      - name: Test offline metadata comparison
+        run: node --test tests/ci/archicad-devkit-watch.test.js
