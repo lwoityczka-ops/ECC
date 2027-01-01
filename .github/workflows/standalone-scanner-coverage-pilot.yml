@@ -1,0 +1,140 @@
+name: Standalone Scanner Coverage Pilot
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-comparison:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Compare pinned engines on isolated fictional histories
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64
+          import hashlib
+          import os
+          import pathlib
+          import re
+          import subprocess
+          import tempfile
+          
+          # Official GHCR manifest digests: gitleaks/gitleaks/pkgs/container/gitleaks/versions
+          IMAGES = {
+              "legacy-8.24.3": "ghcr.io/gitleaks/gitleaks@sha256:e1b35e12a8c6fa8901f060459cfb6b2fc4c484d3afbe3b029733a3bbfab07055",
+              "candidate-8.30.1": "ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f",
+          }
+          # Invented token-shaped strings, generated from public test labels. Never authenticate,
+          # load repository secrets, inspect real repositories, expose raw output or upload reports.
+          github_fixture = "gh" + "p_" + hashlib.sha256(b"ECC fictional GitHub fixture").hexdigest()[:36]
+          aws_fixture = "AK" + "IA" + base64.b32encode(hashlib.sha256(b"ECC fictional AWS fixture").digest()).decode()[:16]
+          
+          def run(*args):
+              return subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                    text=True, errors="replace", timeout=90, check=False)
+          
+          def git(repo, *args):
+              r = run("git", "-C", str(repo), *args)
+              if r.returncode != 0:
+                  raise RuntimeError("Synthetic Git setup failed")
+              return r.stdout.strip()
+          
+          def commit(repo, message):
+              git(repo, "add", ".")
+              git(repo, "commit", "-qm", message)
+              return git(repo, "rev-parse", "HEAD")
+          
+          def container(repo, image, *args, entrypoint=None):
+              opts = ["docker", "run", "--rm", "--network", "none", "--cap-drop", "ALL",
+                      "--security-opt", "no-new-privileges", "--read-only",
+                      "--user", f"{os.getuid()}:{os.getgid()}", "--env", "HOME=/tmp",
+                      "--tmpfs", "/tmp:rw,nosuid,nodev,noexec,mode=1777",
+                      "--workdir", "/repo", "-v", f"{repo}:/repo:ro"]
+              if entrypoint:
+                  opts += ["--entrypoint", entrypoint]
+              return run(*opts, image, *args)
+          
+          def check(repo, image, label, stage, scope, expected, code=0, extra=()):
+              r = container(repo, image, "git", "--redact=100", "--no-color", "--verbose",
+                            "--exit-code=42", f"--log-opts={scope}", *extra, "/repo")
+              # Only known rule IDs may leave this function; never print scanner output.
+              rules = set(re.findall(r"(?m)^RuleID:\s*([a-z0-9-]+)\s*$", r.stdout))
+              redacted = github_fixture not in r.stdout and aws_fixture not in r.stdout
+              ok = r.returncode == code and rules == set(expected) and redacted
+              print(f"{label} {stage}: {'PASS' if ok else 'FAIL'} "
+                    f"(exit={r.returncode}, rules={len(rules)}, redacted={redacted})", flush=True)
+              return ok
+          
+          def main():
+              outcomes = []
+              with tempfile.TemporaryDirectory(prefix="ecc-fictional-") as name:
+                  repo = pathlib.Path(name)
+                  git(repo, "init", "-q")
+                  git(repo, "config", "user.name", "Synthetic")
+                  git(repo, "config", "user.email", "synthetic@example.invalid")
+                  (repo / "clean.txt").write_text("clean fictional fixture\n")
+                  commit(repo, "clean")
+                  clean_sha = git(repo, "rev-parse", "HEAD")
+                  (repo / "github.txt").write_text(github_fixture + "\n")
+                  (repo / "aws.txt").write_text(aws_fixture + "\n")
+                  findings_sha = commit(repo, "fictional findings")
+                  (repo / "github.txt").unlink()
+                  (repo / "aws.txt").unlink()
+                  commit(repo, "remove fictional findings")
+                  (repo / "clean.txt").write_text("clean latest revision\n")
+                  commit(repo, "clean latest")
+          
+                  # Synthetic equivalent of the repository-specific configuration/ignore mechanisms.
+                  # No actual ignore lists or secrets leave any repository.
+                  (repo / "ignore-fixture").write_text(f"{findings_sha}:github.txt:github-pat:1\n")
+                  (repo / "allow-fixture.toml").write_text(
+                      "title = 'Synthetic allowlist'\n[extend]\nuseDefault = true\n"
+                      "[allowlist]\npaths = ['(^|/)aws\\.txt$']\n")
+                  (repo / "invalid-fixture.toml").write_text("not valid TOML = [\n")
+          
+                  for label, image in IMAGES.items():
+                      if run("docker", "pull", image).returncode != 0:
+                          print(f"{label} image pull: FAIL (output suppressed)", flush=True)
+                          outcomes.append(False)
+                          continue
+                      v = container(repo, image, "version")
+                      expected_version = label.split("-", 1)[1]
+                      version_ok = v.returncode == 0 and re.search(
+                          rf"(?<![\d.]){re.escape(expected_version)}(?![\d.])", v.stdout) is not None
+                      access = container(repo, image, "-C", "/repo", "rev-parse", "--is-inside-work-tree",
+                                         entrypoint="git")
+                      access_ok = access.returncode == 0 and access.stdout.strip() == "true"
+                      print(f"{label} version/access: {'PASS' if version_ok and access_ok else 'FAIL'}", flush=True)
+                      outcomes.append(version_ok and access_ok)
+                      if not (version_ok and access_ok):
+                          continue
+                      outcomes.append(check(repo, image, label, "clean base", clean_sha, ()))
+                      outcomes.append(check(repo, image, label, "built-in rules", f"{clean_sha}..{findings_sha}",
+                                            ("github-pat", "aws-access-token"), 42))
+                      outcomes.append(check(repo, image, label, "latest commit only", "-1", ()))
+                      outcomes.append(check(repo, image, label, "retained historical findings", "--all",
+                                            ("github-pat", "aws-access-token"), 42))
+                      outcomes.append(check(repo, image, label, "fingerprint ignore", "--all",
+                                            ("aws-access-token",), 42, ("--gitleaks-ignore-path=/repo/ignore-fixture",)))
+                      outcomes.append(check(repo, image, label, "config allowlist", "--all",
+                                            ("github-pat",), 42, ("--config=/repo/allow-fixture.toml",)))
+                      bad = container(repo, image, "git", "--redact=100", "--no-color", "--exit-code=42",
+                                      "--config=/repo/invalid-fixture.toml", "/repo")
+                      bad_ok = bad.returncode == 1 and github_fixture not in bad.stdout and aws_fixture not in bad.stdout
+                      print(f"{label} malformed config fails closed: {'PASS' if bad_ok else 'FAIL'}", flush=True)
+                      outcomes.append(bad_ok)
+          
+              print(f"Synthetic comparison: {sum(outcomes)}/{len(outcomes)} checks passed. "
+                    "Underlying engine samples only; no wrapper or repository-wide parity claim.", flush=True)
+              return 0 if len(outcomes) == 16 and all(outcomes) else 1
+          
+          if __name__ == "__main__":
+              try:
+                  raise SystemExit(main())
+              except Exception:
+                  # Fail closed, no exception details or scanner output in logs.
+                  print("Synthetic comparison aborted (details suppressed).", flush=True)
+                  raise SystemExit(1)
+          PY
