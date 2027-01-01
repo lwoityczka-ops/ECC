@@ -6,18 +6,28 @@ on:
       - '.specify/extensions/privacy-security/**'
       - '.specify/presets/security-governance/**'
       - '.github/workflows/privacy-security-tests.yml'
+      - '.specify/parallel.config.yml'
+      - '.specify/requirements-spec-kit-ci.txt'
+      - '.claude/skills/speckit-parallel/**'
+      - 'AGENTS.md'
+      - 'pyproject.toml'
   pull_request:
     branches: [main]
     paths:
       - '.specify/extensions/privacy-security/**'
       - '.specify/presets/security-governance/**'
       - '.github/workflows/privacy-security-tests.yml'
+      - '.specify/parallel.config.yml'
+      - '.specify/requirements-spec-kit-ci.txt'
+      - '.claude/skills/speckit-parallel/**'
+      - 'AGENTS.md'
+      - 'pyproject.toml'
 permissions:
   contents: read
 jobs:
   hook-regression:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -29,3 +39,33 @@ jobs:
           done
       - name: Run synthetic security regression tests
         run: bash .specify/extensions/privacy-security/tests/test_hooks.sh
+      - name: Set up Python 3.12 for Spec Kit
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Verify Spec Kit privacy-security extension registration
+        env:
+          OTEL_SDK_DISABLED: 'true'
+          PIP_DISABLE_PIP_VERSION_CHECK: '1'
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d "$RUNNER_TEMP/spec-kit-check.XXXXXX")"
+          trap 'rm -rf -- "$work"' EXIT
+          python -m venv "$work/venv"
+          py="$work/venv/bin/python"
+          specify="$work/venv/bin/specify"
+          "$py" -m pip install --require-hashes --only-binary=:all: -r "$GITHUB_WORKSPACE/.specify/requirements-spec-kit-ci.txt"
+          commit=76b80b5f439b7413978c2b28c752a09f92918b3e # Spec Kit v1.5.1
+          git init -q "$work/source"
+          git -C "$work/source" fetch --depth=1 https://github.com/github/spec-kit.git "$commit"
+          git -C "$work/source" checkout --detach FETCH_HEAD
+          test "$(git -C "$work/source" rev-parse HEAD)" = "$commit"
+          "$py" -m pip install --no-deps --no-build-isolation "$work/source"
+          "$py" -m pip check
+          mkdir "$work/home"
+          export HOME="$work/home" XDG_CONFIG_HOME="$work/home/.config" XDG_CACHE_HOME="$work/home/.cache" NO_COLOR=1
+          "$specify" init "$work/project" --integration codex --ignore-agent-tools --non-interactive --script sh
+          cd "$work/project"
+          "$specify" extension add --dev "$GITHUB_WORKSPACE/.specify/extensions/privacy-security"
+          "$specify" extension list
+          "$specify" extension list --json | "$py" -c 'import json,sys; extensions=json.load(sys.stdin); sys.exit(0 if any(e.get("id")=="privacy-security" and e.get("enabled") is True for e in extensions) else "privacy-security extension missing or disabled")'

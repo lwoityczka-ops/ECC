@@ -239,3 +239,9 @@ No MCP server may be added to .mcp.json mcpServers without:
 1. A PR description stating the server's data access scope
 2. Explicit removal of that server name or pattern from the deny array
 3. A passing before_implement hook run
+
+## Parallel Agent Execution
+
+Independent [P] tasks are executed through sdd-parallel. The tool classifies tasks by AST and call graph, packs safe tasks into Waves, and isolates each agent in a reusable worktree slot. Do not manually launch parallel agents outside this scheduler; naive worktree parallelism causes both direct conflicts and silent semantic breaks where git merges cleanly but main is broken.
+
+For Spec Kit [P] tasks this section takes precedence over generic parallel-execution guidance above. Follow .claude/skills/speckit-parallel/SKILL.md, use a maximum of three fixed slots and independently verified scope guards and quality gates. If the scheduler, call-graph evidence or guard is unavailable, fail closed to serial execution. Never enable autopilot, use paid services, or merge into main without explicit owner approval. The YAML policy is not a native sdd-parallel configuration or proof of enforcement.

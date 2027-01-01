@@ -34,6 +34,7 @@ dev = [
     "ruff>=0.16.1",
     "mypy>=2.3.0",
     "pyyaml>=6.0.3",
+    "sdd-parallel==0.2.5",
 ]
 
 [project.urls]
@@ -83,3 +84,7 @@ python_version = "3.11"
 mypy_path = "src"
 warn_return_any = true
 warn_unused_ignores = true
+
+[tool.sdd-parallel]
+partial_merge = false
+checkpoint_gates = ["npm test", "bash .specify/extensions/privacy-security/tests/test_hooks.sh"]

@@ -1,0 +1,7 @@
+parallel:
+  tool: "sdd-parallel"
+  max_agents: 3
+  slots: ["track-a", "track-b", "track-c"]
+  merge_barrier: true
+  out_of_scope_guard: true
+  require_quality_gate: true
