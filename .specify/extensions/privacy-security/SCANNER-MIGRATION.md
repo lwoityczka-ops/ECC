@@ -12,3 +12,6 @@
 5. Pilot on ECC only after review; retain existing scan until replacement passes. Roll out incrementally with rollback and verification evidence.
 
 Status: licensing documentation reviewed; replacement not installed or executed. No account registration, license purchase or new data transfer authorized.
+
+## Candidate artifact review
+Official package listing https://github.com/gitleaks/gitleaks/pkgs/container/gitleaks/versions identifies v8.30.1 as latest tagged image, digest `sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f`. Candidate reference: `ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f`. Upstream SECURITY.md supports latest only; upstream README states future releases are security patches only and maintainer focus has shifted to Betterleaks. Evaluate successor separately before long-term adoption. Digest identification is not a vulnerability audit or proof of provenance. Image pull, platform verification, advisory review and synthetic execution remain pending. Do not deploy until these gates pass.
