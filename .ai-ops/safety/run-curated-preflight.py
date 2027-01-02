@@ -1,4 +1,5 @@
 """Local preflight only; no activation or release authorization."""
+import argparse
 import json
 from pathlib import Path
 import subprocess
@@ -8,7 +9,11 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--candidate', type=Path, required=True)
+    args = parser.parse_args()
     checks = [
+        ('candidate_static_scan', [str(HERE.parent / 'evals/gates/security_guidance.py'), str(args.candidate.resolve()) if not args.candidate.is_symlink() else str(args.candidate.absolute())], None),
         ("mcp", [str(HERE / "check-mcp-policy.py"), str(ROOT / ".mcp.json")], None),
         ("registry", [str(HERE / "check-curated-registry.py"), str(HERE / "curated-tool-registry.json")], None),
         ("budget", [str(HERE / "paid-call-preflight.py")], '{"estimated_cost_minor":0,"external":false}'),
