@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TESTS = ("test_curated_security_guidance.py", "test_paid_call_preflight.py", "test_curated_registry.py", "test_curated_mcp.py", "test_curated_preflight.py")
+TESTS = ("test_curated_security_guidance.py", "test_paid_call_preflight.py", "test_curated_registry.py", "test_curated_mcp.py", "test_curated_preflight.py", "test_curated_assessment.py")
 
 def main():
     failed = False
