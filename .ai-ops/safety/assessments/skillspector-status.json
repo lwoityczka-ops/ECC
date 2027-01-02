@@ -1,0 +1,25 @@
+{
+  "candidate": "SkillSpector",
+  "team": 11,
+  "version": "2.14.0",
+  "source": "https://github.com/NVIDIA/SkillSpector/commit/507556b",
+  "state": "pending_review",
+  "observed": {
+    "release_pr": 1410,
+    "lockfile_present": true,
+    "short_revision": "507556b"
+  },
+  "outstanding": [
+    "full_revision",
+    "artifact_digest",
+    "resolved_dependency_review",
+    "license_compatibility",
+    "offline_vulnerability_evidence",
+    "runtime_isolation",
+    "independent_review",
+    "owner_test_approval"
+  ],
+  "activation_authorized": false,
+  "release_authorized": false,
+  "additional_budget_zar": 0
+}
