@@ -1,0 +1,2 @@
+# Disabled business MCP templates
+These files are metadata-only review records, not executable MCP configuration. No server commands, network endpoints, credentials or active server registrations have been added. Complete supply-chain review, consent/data residency review, scope and cost analysis; owner must approve a PR explicitly before changing root MCP integration. Root deny * and approvalRequired true must remain. Excluded from child/counselling flows.

@@ -239,3 +239,7 @@ No MCP server may be added to .mcp.json mcpServers without:
 1. A PR description stating the server's data access scope
 2. Explicit removal of that server name or pattern from the deny array
 3. A passing before_implement hook run
+
+## Master-stack governance (account workflows)
+
+Apply [Master Stack Governance](docs/MASTER_STACK_GOVERNANCE.md) for all owner-directed account work: Spec Kit + AI Learning Loop, isolated verified commits, deny-default MCP, redacted privacy/security gates, independent review, R0 spending until approved, and no automatic merges, publishing, external integrations, or unapproved security testing. Use the AI Ops harness and domain-specific skills; a review hold is not release approval.

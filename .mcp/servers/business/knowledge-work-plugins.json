@@ -1,0 +1,18 @@
+{
+  "templateOnly": true,
+  "enabled": false,
+  "name": "Anthropic Knowledge Work plugins",
+  "deny": [
+    "*"
+  ],
+  "approvalRequired": true,
+  "mcpServers": {},
+  "review": {
+    "repository": "UNVERIFIED",
+    "license": "UNREVIEWED",
+    "dataPermissions": "UNREVIEWED",
+    "cost": "UNREVIEWED",
+    "credentialStorage": "ENV_ONLY",
+    "activation": "EXPLICIT_PR_APPROVAL"
+  }
+}
