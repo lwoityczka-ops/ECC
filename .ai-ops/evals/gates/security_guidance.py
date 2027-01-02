@@ -9,7 +9,7 @@ RULES = {
     'instruction_override': r'ignore\s+(?:all\s+)?(?:previous|prior|system)\s+instructions|override\s+system\s+prompt',
     'unsafe_execution': r'\b(?:eval|exec|os\.system|subprocess\.(?:run|Popen)|child_process)\s*\(|\b(?:curl|wget)\b[^\n]*\|\s*(?:bash|sh)\b',
     'network_access': r'\b(?:curl|wget|requests\.(?:post|get)|urllib\.request|fetch|socket\.socket)\b',
-    'credential_access': r'\b(?:os\.environ|process\.env|printenv|\.ssh|\.aws|GITHUB_TOKEN|OPENAI_API_KEY)\b',
+    'credential_access': r'\b(?:os\.environ|process\.env|printenv|GITHUB_TOKEN|OPENAI_API_KEY)\b|(?:^|[\\/])\.(?:ssh|aws)(?:[\\/]|$)',
     'obfuscation': r'\b(?:base64\s+-d|b64decode|atob|fromCharCode)\b',
 }
 MAX_BYTES = 2_000_000
