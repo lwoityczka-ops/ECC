@@ -1,0 +1,2 @@
+# Lifecycle wiring
+Install/enable the reviewed privacy-security extension alongside this preset. The extension.yml owns mandatory hooks after_specify, after_plan and before_implement; the preset supplies the appended security checklist. Do not add unsupported preset schema fields. Run the hooks directly if the installed Spec Kit integration cannot be independently verified. Missing enablement blocks implementation.

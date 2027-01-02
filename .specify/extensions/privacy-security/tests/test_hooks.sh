@@ -25,8 +25,8 @@ check 0 telemetry-warning bash "$hooks/after_plan.sh" plan.txt
 grep -q WARNING output.log
 if grep -q SYNTHETIC_TEST_MARKER output.log; then exit 1; fi
 check 1 missing-plan bash "$hooks/after_plan.sh" missing.txt
-check 0 absent-config bash "$hooks/before_implement.sh"
-for fixture in '{"mcpServers":{},"deny":[],"approvalRequired":true}' '{"mcpServers":{},"deny":["*"],"approvalRequired":false}' '{"mcpServers":{},"deny":["*"]}' '{"mcpServers":{},"deny":["*"],"deny":["*"],"approvalRequired":true}' '{broken' '{"mcpServers":[],"deny":["*"],"approvalRequired":true}'; do
+check 1 absent-config bash "$hooks/before_implement.sh"
+for fixture in '{"mcpServers":{},"deny":["other"],"approvalRequired":true}' '{"mcpServers":{},"deny":[],"approvalRequired":true}' '{"mcpServers":{},"deny":["*"],"approvalRequired":false}' '{"mcpServers":{},"deny":["*"]}' '{"mcpServers":{},"deny":["*"],"deny":["*"],"approvalRequired":true}' '{broken' '{"mcpServers":[],"deny":["*"],"approvalRequired":true}'; do
   printf '%s\n' "$fixture" > .mcp.json
   check 1 invalid-config bash "$hooks/before_implement.sh"
 done

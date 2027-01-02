@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 echo "[privacy-security] Verifying MCP governance configuration..."
-if [ -e ".mcp.json" ] || [ -L ".mcp.json" ]; then
+if [ ! -f ".mcp.json" ] || [ -L ".mcp.json" ]; then
+  echo "BLOCKED: A regular .mcp.json with deny-all and approval is required."
+  exit 1
+fi
+if [ -f ".mcp.json" ]; then
   if ! command -v python3 >/dev/null 2>&1; then
     echo "BLOCKED: Python 3 is required to validate MCP JSON."
     exit 1
@@ -26,12 +30,12 @@ try:
     if not isinstance(config.get("mcpServers"), dict):
         raise ValueError("invalid server map")
     deny = config.get("deny")
-    if not isinstance(deny, list) or not deny or not all(isinstance(item, str) and item.strip() for item in deny):
+    if not isinstance(deny, list) or '*' not in deny or not all(isinstance(item, str) and item.strip() for item in deny):
         raise ValueError("invalid deny list")
     if config.get("approvalRequired") is not True:
         raise ValueError("approval required")
 except (OSError, ValueError, RecursionError):
-    print("BLOCKED: Invalid MCP governance configuration. Check JSON, server map, non-empty deny array and approvalRequired=true.")
+    print("BLOCKED: Invalid MCP governance configuration. Check JSON, server map, deny array containing * and approvalRequired=true.")
     sys.exit(1)
 PY
 fi

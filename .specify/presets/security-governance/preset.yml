@@ -3,7 +3,7 @@ preset:
   id: "security-governance"
   name: "Security Governance"
   version: "1.0.1"
-  description: "Adds privacy and security review requirements to feature specifications."
+  description: "Adds privacy and security review requirements to feature specifications; requires separately enabled privacy-security lifecycle extension."
   author: "lwoityczka-ops"
 requires:
   speckit_version: ">=1.5.1,<2.0.0"
