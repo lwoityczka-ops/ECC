@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","additionalProperties":false,"required":["project","event","status","utc"],"properties":{"project":{"type":"string"},"event":{"enum":["preflight","postflight","eval","route","spend","audit"]},"status":{"enum":["PASS","WARN","FAIL","BLOCKED","PLANNED"]},"utc":{"type":"string","format":"date-time"}}}

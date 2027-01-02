@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","required":["status","gates"],"properties":{"status":{"enum":["PASS","WARN","FAIL"]},"gates":{"type":"array","items":{"type":"object","required":["gate","status","code"],"properties":{"gate":{"type":"string"},"status":{"enum":["PASS","WARN","FAIL"]},"code":{"type":"string"}}}}}}

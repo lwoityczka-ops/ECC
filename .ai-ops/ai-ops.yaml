@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "projects": ["bybel-cinema-studio","kinderbybel-studio","career-counselling","compliance-gate","archi-studio","website-studio","restaurant-pos","social-media-studio","caravan-concepts"],
+  "defaults": {"budget_usd_per_run": 5.00,"max_budget_usd_per_episode":15.00,"redact_logs":true,"cache_enabled":true,"effective_spend_cap_usd":0},
+  "notes":"JSON-compatible YAML; caps are ceilings, not authorization. No paid calls are implemented by this harness."
+}

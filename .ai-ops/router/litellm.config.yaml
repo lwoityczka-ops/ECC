@@ -1,0 +1,14 @@
+# Template only. Do not start or install a proxy automatically.
+model_list:
+  - model_name: local-draft
+    litellm_params:
+      model: ollama/local-model-placeholder
+      api_base: http://127.0.0.1:11434
+  - model_name: approved-final-placeholder
+    litellm_params:
+      model: os.environ/APPROVED_FINAL_MODEL
+      api_key: os.environ/APPROVED_FINAL_API_KEY
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  disable_spend_logs: true
+# Enable the paid group only after independent PR approval and verified spend control.

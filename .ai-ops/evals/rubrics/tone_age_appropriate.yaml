@@ -1,0 +1,4 @@
+rubric: tone_age_appropriate
+execution: disabled
+criteria: [age-band suitability, non-graphic depiction, supportive language, no manipulation, child reviewer sign-off]
+rule: Human age and child-safety review is authoritative; never upload child material to a judge.

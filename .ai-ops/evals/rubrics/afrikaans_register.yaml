@@ -1,0 +1,4 @@
+rubric: afrikaans_register
+execution: disabled
+criteria: [natural Afrikaans, spelling, age-appropriate register, accurate subtitles, culturally respectful]
+rule: Require Afrikaans language reviewer; no automatic release.

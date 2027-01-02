@@ -1,0 +1,8 @@
+{
+ "schema_version":1,
+ "text":{"draft":["local-text"],"final":["local-text"]},
+ "video":{"draft":["seedance_2_6_flash","happy_wan_prime","magi_2"],"final":["kling_4_5_preview","seedance_2_6","wan_3_prime","pixverse_v7","muse_video_2_0","minimax_h3","vivix_w1_2","seedance_2_5"]},
+ "local":["local-text","local-render"],
+ "provider_status":"unverified-disabled",
+ "policy":"Video models are identifiers supplied by the owner, not verified availability, price or provider contracts. Mode C establishing shots only; ledger authorization required before any paid call."
+}

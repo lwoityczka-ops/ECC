@@ -1,0 +1,4 @@
+rubric: qa_quality
+execution: disabled
+criteria: [evidence alignment, gentle retry, three-to-four comprehension questions, unambiguous prompts, no collection of child answers]
+rule: Synthetic evaluation or human review only.

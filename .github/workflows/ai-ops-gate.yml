@@ -1,0 +1,54 @@
+name: AI Ops Gate (manual reusable gate)
+'on':
+  workflow_call:
+    inputs:
+      engine_ref:
+        description: "Reviewed full SHA of ECC harness"
+        type: string
+        required: true
+      project:
+        type: string
+        required: true
+      candidate_path:
+        description: "Relative reviewed synthetic candidate file (no PII)"
+        type: string
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Validate immutable engine ref
+        env:
+          ENGINE_REF: ${{ inputs.engine_ref }}
+        run: |
+          [[ "$ENGINE_REF" =~ ^[a-f0-9]{40}$ ]] || exit 1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: lwoityczka-ops/ECC
+          ref: ${{ inputs.engine_ref }}
+          persist-credentials: false
+          path: engine
+          fetch-depth: 1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          path: target
+      - name: Local synthetic verification
+        run: python3 -m unittest discover -s engine/.ai-ops/tests -v
+      - name: Preflight (missing scanner blocks; no auto-install)
+        env:
+          PROJECT: ${{ inputs.project }}
+          CANDIDATE: ${{ inputs.candidate_path }}
+        run: |
+          set -euo pipefail
+          args=(--project "$PROJECT" --repo target)
+          if [[ -n "$CANDIDATE" ]]; then
+            python3 -c 'import sys; from pathlib import Path; t=Path("target").resolve(); p=t/sys.argv[1]; assert not Path(sys.argv[1]).is_absolute() and p.resolve().is_relative_to(t) and p.is_file()' "$CANDIDATE"
+            args+=(--payload "target/$CANDIDATE")
+          fi
+          python3 engine/.ai-ops/cli.py preflight "${args[@]}"

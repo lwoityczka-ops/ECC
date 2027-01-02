@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.ai-ops-spend.sqlite*
+.ai-ops-memory/
+*.jsonl
+eval-report.json
+report.html
+audit-output/
