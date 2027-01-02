@@ -88,7 +88,7 @@ class OpsTests(unittest.TestCase):
         self.assertEqual(child_check(self.p,episode,None)["status"],"FAIL")
         digest=hashlib.sha256(script.read_bytes()).hexdigest()
         with patch("guardrails.preflight.run_suppressed",side_effect=AssertionError("target script must never execute")):
-            self.assertEqual(child_check(self.p,episode,digest)["status"],"PASS")
+            self.assertEqual(child_check(self.p,episode,digest)["status"],"WARN")
         script.write_text("exit 1\n")
         self.assertEqual(child_check(self.p,episode,digest)["status"],"FAIL")
     def test_scanner_missing_fails(self):

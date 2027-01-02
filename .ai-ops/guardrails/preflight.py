@@ -75,7 +75,7 @@ def child_check(repo,episode,rights_script_sha):
             return report("child-safety","FAIL","RIGHTS_SCRIPT_NOT_APPROVED")
     except OSError:
         return report("child-safety","FAIL","RIGHTS_SCRIPT_UNREADABLE")
-    return report("child-safety","PASS","REVIEW_METADATA_AND_SCRIPT_IDENTITY_ONLY")
+    return report("child-safety","WARN","RIGHTS_GATE_INDEPENDENT_EVIDENCE_REQUIRED")
 def run(project,repo,payload=None,episode=None,rights_script_sha=None):
     project_ok(project); repo=Path(repo).resolve()
     if not repo.is_dir(): return summarize([report("repo","FAIL","NOT_DIRECTORY")])
