@@ -18,6 +18,8 @@ class RegistryTests(unittest.TestCase):
             lambda d: d.update(additional_budget_zar=1),
             lambda d: d.update(additional_budget_zar=False),
             lambda d: d.update(schema_version=2),
+            lambda d: d.update(schema_version=True),
+            lambda d: d["entries"][0].update(team=11, name="synthetic misplaced candidate"),
             lambda d: d["entries"].pop(),
             lambda d: d["entries"].__setitem__(1, copy.deepcopy(d["entries"][0])),
             lambda d: d["entries"][0].update(activation=True),
