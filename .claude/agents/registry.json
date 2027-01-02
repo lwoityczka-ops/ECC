@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "activation": false,
+  "default_network": "deny",
+  "default_budget_zar": 0,
+  "agents": [
+    {
+      "role": "research",
+      "model_tier": "low",
+      "tools": [
+        "public-research"
+      ],
+      "approval_level": "explicit_scope",
+      "active": false
+    },
+    {
+      "role": "design",
+      "model_tier": "standard",
+      "tools": [
+        "design-review"
+      ],
+      "approval_level": "explicit_scope",
+      "active": false
+    },
+    {
+      "role": "implementation",
+      "model_tier": "standard",
+      "tools": [
+        "isolated-worktree"
+      ],
+      "approval_level": "explicit_scope",
+      "active": false
+    },
+    {
+      "role": "security-review",
+      "model_tier": "high",
+      "tools": [
+        "read-only-review"
+      ],
+      "approval_level": "explicit_scope",
+      "active": false
+    },
+    {
+      "role": "quality-assurance",
+      "model_tier": "standard",
+      "tools": [
+        "synthetic-tests"
+      ],
+      "approval_level": "explicit_scope",
+      "active": false
+    },
+    {
+      "role": "privacy-review",
+      "model_tier": "high",
+      "tools": [
+        "redacted-evidence"
+      ],
+      "approval_level": "explicit_scope",
+      "active": false
+    },
+    {
+      "role": "video-review",
+      "model_tier": "standard",
+      "tools": [
+        "local-preview"
+      ],
+      "approval_level": "explicit_scope",
+      "active": false
+    },
+    {
+      "role": "marketing-review",
+      "model_tier": "standard",
+      "tools": [
+        "draft-review"
+      ],
+      "approval_level": "explicit_scope",
+      "active": false
+    },
+    {
+      "role": "release-review",
+      "model_tier": "high",
+      "tools": [
+        "read-only-review"
+      ],
+      "approval_level": "explicit_scope",
+      "active": false
+    }
+  ],
+  "constraints": [
+    "implementer cannot approve own work",
+    "isolated worktrees",
+    "no automatic merges",
+    "no paid calls without ledger approval",
+    "tool labels are descriptive, not granted permissions"
+  ]
+}
