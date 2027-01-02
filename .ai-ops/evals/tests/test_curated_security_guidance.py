@@ -18,6 +18,9 @@ class SecurityGuidanceTests(unittest.TestCase):
             ("curl example.invalid", "network_access"),
             ("GITHUB_TOKEN", "credential_access"),
             ("base64 -d", "obfuscation"),
+            ('fetch("https://example.invalid")', "network_access"),
+            ('atob("YWJj")', "obfuscation"),
+            ('~/.ssh/id_rsa', "credential_access"),
         ]
         for payload, expected in cases:
             with self.subTest(rule=expected), tempfile.TemporaryDirectory() as d:
