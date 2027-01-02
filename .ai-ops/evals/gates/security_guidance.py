@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import re
+import unicodedata
 
 RULES = {
     'instruction_override': r'ignore\s+(?:all\s+)?(?:previous|prior|system)\s+instructions|override\s+system\s+prompt',
@@ -50,6 +51,9 @@ def scan(root):
             except (OSError, UnicodeError):
                 flag('unreadable_file')
                 continue
+            if any(unicodedata.category(ch) == 'Cf' for ch in content):
+                flag('unicode_format_control')
+            content = unicodedata.normalize('NFKC', content)
             for rule, pattern in RULES.items():
                 if re.search(pattern, content, re.I):
                     flag(rule)
