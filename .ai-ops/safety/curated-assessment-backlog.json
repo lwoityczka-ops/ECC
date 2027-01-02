@@ -1,0 +1,738 @@
+{
+  "schema_version": 1,
+  "source_registry_blob": "91f4c050edc0173a2a25279387d03b5e5d85e92f",
+  "activation_authorized": false,
+  "entries": [
+    {
+      "team": 3,
+      "name": "Taste",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 3,
+      "name": "Impeccable",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 3,
+      "name": "UI UX Pro Max",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 3,
+      "name": "Hallmark",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 3,
+      "name": "Awesome Design MD",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 4,
+      "name": "last30days",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 4,
+      "name": "Agent Reach",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 4,
+      "name": "Context7",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 4,
+      "name": "Chrome DevTools",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 4,
+      "name": "Playwright",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 5,
+      "name": "Claude-Mem",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 5,
+      "name": "Obsidian Skills",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 5,
+      "name": "Headroom",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 5,
+      "name": "Context Mode",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 5,
+      "name": "Caveman",
+      "optional": true,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 6,
+      "name": "HyperFrames",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 6,
+      "name": "Remotion Skills",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 6,
+      "name": "Lemo-Opuscar",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 6,
+      "name": "FFmpeg Skill",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 6,
+      "name": "Claude Video",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 7,
+      "name": "Document Skills",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 7,
+      "name": "MarkItDown",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 7,
+      "name": "PPT Master",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 7,
+      "name": "Diagram Design",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 7,
+      "name": "Archify",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 8,
+      "name": "Social Media Skills",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 8,
+      "name": "Marketing Skills",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 8,
+      "name": "Humanizer",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 8,
+      "name": "Claude SEO",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 8,
+      "name": "Claude Ads",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 9,
+      "name": "Agency Agents",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 9,
+      "name": "Awesome Subagents",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 9,
+      "name": "BMAD Method",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 9,
+      "name": "GSD Core",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 10,
+      "name": "GitHub official",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 10,
+      "name": "Notion official",
+      "optional": true,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 10,
+      "name": "n8n-MCP",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 10,
+      "name": "Zapier",
+      "optional": true,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 11,
+      "name": "SkillSpector",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 11,
+      "name": "Security Guidance",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 11,
+      "name": "Security Audit",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 11,
+      "name": "ccusage",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    },
+    {
+      "team": 11,
+      "name": "Claude HUD",
+      "optional": false,
+      "state": "pending_review",
+      "outstanding": [
+        "canonical_upstream",
+        "immutable_revision",
+        "license_compatibility",
+        "dependency_inventory",
+        "integrity_digest",
+        "security_review",
+        "independent_review",
+        "owner_test_approval"
+      ],
+      "activation_authorized": false
+    }
+  ]
+}
