@@ -23,6 +23,13 @@ def check(data):
     if not all(nonempty(c.get(k)) for k in ("name", "upstream", "revision", "sha256")):
         return False
     try:
+        registry = json.loads(Path(__file__).with_name("curated-tool-registry.json").read_text(encoding="utf-8"))
+        matches = [e for e in registry["entries"] if e["team"] == c["team"] and e["name"] == c["name"] and e["activation"] is False and e["status"] == "pending_review"]
+        if len(matches) != 1:
+            return False
+    except (OSError, ValueError, TypeError, KeyError):
+        return False
+    try:
         u = urlsplit(c["upstream"])
         if u.scheme != "https" or not u.hostname or u.username or u.password or u.query or u.fragment:
             return False
