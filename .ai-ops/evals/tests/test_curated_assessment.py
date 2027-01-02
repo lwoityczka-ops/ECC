@@ -13,12 +13,14 @@ class AssessmentTests(unittest.TestCase):
     def test_evidence(self):
         data = json.loads((ROOT / "curated-assessment.template.json").read_text())
         self.assertFalse(gate.check(data))
-        data["candidate"].update(team=3,name="Synthetic",upstream="https://example.invalid/repo",revision="a"*40,sha256="b"*64)
+        data["candidate"].update(team=3,name="Taste",upstream="https://example.invalid/repo",revision="a"*40,sha256="b"*64)
         data["assessment"].update(license="MIT",license_compatible=True,dependency_inventory="synthetic",security_evidence="synthetic",rollback="synthetic",estimated_additional_cost_zar=0)
         data["review"].update(implementer="synthetic-a",independent_reviewer="synthetic-b")
         self.assertTrue(gate.check(data))
         cases = [
             ("candidate","revision","main"),
+            ("candidate","name","Unregistered synthetic tool"),
+            ("candidate","team",4),
             ("candidate","sha256","invalid"),
             ("candidate","upstream","http://example.invalid"),
             ("candidate","upstream","https://user@example.invalid"),
