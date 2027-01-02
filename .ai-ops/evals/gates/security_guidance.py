@@ -8,9 +8,9 @@ import re
 RULES = {
     'instruction_override': r'ignore\s+(?:all\s+)?(?:previous|prior|system)\s+instructions|override\s+system\s+prompt',
     'unsafe_execution': r'\b(?:eval|exec|os\.system|subprocess\.(?:run|Popen)|child_process)\s*\(|\b(?:curl|wget)\b[^\n]*\|\s*(?:bash|sh)\b',
-    'network_access': r'\b(?:curl|wget|requests\.(?:post|get)|urllib\.request|fetch\s*\(|socket\.socket)\b',
-    'credential_access': r'\b(?:os\.environ|process\.env|printenv|\.ssh/|\.aws/|GITHUB_TOKEN|OPENAI_API_KEY)\b',
-    'obfuscation': r'\b(?:base64\s+-d|b64decode|atob\s*\(|fromCharCode)\b',
+    'network_access': r'\b(?:curl|wget|requests\.(?:post|get)|urllib\.request|fetch|socket\.socket)\b',
+    'credential_access': r'\b(?:os\.environ|process\.env|printenv|\.ssh|\.aws|GITHUB_TOKEN|OPENAI_API_KEY)\b',
+    'obfuscation': r'\b(?:base64\s+-d|b64decode|atob|fromCharCode)\b',
 }
 MAX_BYTES = 2_000_000
 MAX_FILES = 10000
