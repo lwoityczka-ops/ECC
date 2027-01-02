@@ -13,6 +13,8 @@ def check(data):
     for entry in entries:
         if not isinstance(entry, dict) or entry.get("activation") is not False or entry.get("status") != "pending_review":
             return False
+        if any(key not in entry or entry[key] is not None for key in ("approval_pr", "scan_evidence")):
+            return False
         team, name = entry.get("team"), entry.get("name")
         if type(team) is not int or team not in range(3, 12) or not isinstance(name, str) or not name.strip() or (team, name) in seen:
             return False
