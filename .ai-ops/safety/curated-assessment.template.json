@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "candidate": {
+    "team": null,
+    "name": null,
+    "upstream": null,
+    "revision": null,
+    "sha256": null
+  },
+  "assessment": {
+    "license": null,
+    "license_compatible": null,
+    "dependency_inventory": null,
+    "security_evidence": null,
+    "network_scope": [],
+    "data_scope": [],
+    "estimated_additional_cost_zar": null,
+    "limitations": [],
+    "rollback": null
+  },
+  "review": {
+    "implementer": null,
+    "independent_reviewer": null,
+    "reviewed_pr": null,
+    "owner_decision": null,
+    "approved_revision": null,
+    "approved_scope": null
+  },
+  "state": "pending_review",
+  "activation_authorized": false,
+  "release_authorized": false
+}
