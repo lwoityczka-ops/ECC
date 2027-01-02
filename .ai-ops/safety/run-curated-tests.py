@@ -1,0 +1,21 @@
+"""Run committed curated regression suites without external dependencies."""
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+TESTS = ("test_curated_security_guidance.py", "test_paid_call_preflight.py")
+
+def main():
+    failed = False
+    for name in TESTS:
+        path = ROOT / "evals" / "tests" / name
+        try:
+            result = subprocess.run([sys.executable, "-I", str(path), "-v"], timeout=60)
+            failed |= result.returncode != 0
+        except (OSError, subprocess.TimeoutExpired):
+            failed = True
+    return int(failed)
+
+if __name__ == "__main__":
+    raise SystemExit(main())
