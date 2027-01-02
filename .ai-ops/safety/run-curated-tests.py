@@ -16,10 +16,16 @@ def main():
         if remaining <= 0:
             print('Overall regression deadline exceeded', file=sys.stderr)
             return 1
+        print(f"START {name}", flush=True)
         try:
             result = subprocess.run([sys.executable, "-I", str(path), "-v"], timeout=min(remaining, 300 if name == "test_curated_preflight.py" else 60))
             failed |= result.returncode != 0
-        except (OSError, subprocess.TimeoutExpired):
+            print(f"{name}: exit={result.returncode}", flush=True)
+        except subprocess.TimeoutExpired:
+            print(f"{name}: TIMEOUT", file=sys.stderr)
+            failed = True
+        except OSError:
+            print(f"{name}: START_FAILED", file=sys.stderr)
             failed = True
     return int(failed)
 
